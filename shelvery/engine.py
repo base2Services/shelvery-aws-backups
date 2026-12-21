@@ -788,6 +788,7 @@ class ShelveryEngine:
         if RuntimeConfig.is_offload_queueing(self):
             if not self.is_backup_available(origin_region,backup_id):
                 self.copy_backup(self.get_backup_resource(backup_resource, RuntimeConfig.get_dr_regions(backup_resource.entity_resource.tags, self)))
+                return
         else:
             if not self.wait_backup_available(backup_region=origin_region,
                                               backup_id=backup_id,
@@ -896,6 +897,7 @@ class ShelveryEngine:
         if RuntimeConfig.is_offload_queueing(self):
             if not self.is_backup_available(backup_region, backup_id):
                 self.share_backup(backup_resource, destination_account_id)
+                return
         else:
             if not self.wait_backup_available(backup_region=backup_region,
                                               backup_id=backup_id,
@@ -978,6 +980,7 @@ class ShelveryEngine:
         if RuntimeConfig.is_offload_queueing(self):
             if not self.is_backup_available(backup_region, backup_id):
                 self.store_backup_data(backup_resource)
+                return
         else:
             if not self.wait_backup_available(backup_region=backup_region,
                                               backup_id=backup_id,
