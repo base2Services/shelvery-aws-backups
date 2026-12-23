@@ -787,7 +787,7 @@ class ShelveryEngine:
         # in non lambda mode this should never happen
         if RuntimeConfig.is_offload_queueing(self):
             if not self.is_backup_available(origin_region,backup_id):
-                self.copy_backup(self.get_backup_resource(backup_resource, RuntimeConfig.get_dr_regions(backup_resource.entity_resource.tags, self)))
+                self.copy_backup(backup_resource, [kwargs['Region']])
                 return
         else:
             if not self.wait_backup_available(backup_region=origin_region,
